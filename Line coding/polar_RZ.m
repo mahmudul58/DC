@@ -15,22 +15,24 @@ half_samples = samples_per_bit / 2;
 time = 0:1/fs:(N*bit_duration) - 1/fs;
 
 % Generate the Polar RZ waveform
-polar_rz = [];
+signal = [];
 
 for i = 1:length(data)
+    
     if data(i) == 1
-        % +1 V for first half, 0 V for second half
-        bit_wave = [ones(1, half_samples), zeros(1, half_samples)];
+        val = 1;
     else
-        % -1 V for first half, 0 V for second half
-        bit_wave = [-ones(1, half_samples), zeros(1, half_samples)];
+        val = -1;
     end
-    polar_rz = [polar_rz bit_wave];  % append the waveform for this bit
+    
+    bit_wave = [val * ones(1, half_samples), zeros(1, half_samples)];
+    
+    signal = [signal bit_wave];
 end
 
 % Plot the Polar RZ signal
 figure;
-plot(time, polar_rz, 'LineWidth', 2);
+plot(time, signal, 'LineWidth', 2);
 axis([0 N*bit_duration -1.5 1.5]);
 grid on;
 xlabel('Time (s)');
